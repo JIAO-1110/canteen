@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-01T07:07:49.365Z",
+  "updatedAt": "2026-12-01T08:00:28.159Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -68,6 +68,24 @@
     }
   ],
   "recipes": [
+    {
+      "id": "r_1796112025646",
+      "name": "1",
+      "url": "https://www.bilibili.com/video/BV1Svs36LEdr/?share_source=copy_web&vd_source=ede5cf19e076609d8521af22cfeec67c",
+      "image": "",
+      "ingredients": "2",
+      "flavor": "",
+      "cookware": "",
+      "difficulty": "15分钟快手",
+      "stamp": "招牌",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "双人餐",
+        "15分钟快手"
+      ],
+      "notes": ""
+    },
     {
       "id": "r1",
       "name": "番茄滑蛋盖饭",
