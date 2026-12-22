@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T07:48:08.128Z",
+  "updatedAt": "2026-12-22T07:59:46.839Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,27 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1797926378063",
+      "name": "嫩滑鲜虾豆腐煲",
+      "url": "https://www.bilibili.com/video/BV1FT41167W4/?share_source=copy_web&vd_source=ede5cf19e076609d8521af22cfeec67c",
+      "image": "",
+      "ingredients": "黑虎虾、玉子豆腐、金针菇、料酒、淀粉、油、番茄酱、蚝油、生抽、蒜末、糖、热水、葱、小米辣",
+      "flavor": "咸鲜微辣、汤汁浓郁下饭",
+      "cookware": "砂锅、炒锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "午饭",
+        "晚饭",
+        "海鲜",
+        "咸香下饭",
+        "30分钟家常"
+      ],
+      "notes": "玉子豆腐易碎，煎制时轻推少翻；虾仁先腌后煎至变色即可，避免过老。"
+    },
     {
       "id": "r1",
       "name": "番茄滑蛋盖饭",
