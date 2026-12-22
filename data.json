@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-16T12:40:15.258Z",
+  "updatedAt": "2026-12-22T07:48:08.128Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -113,6 +113,22 @@
       "份量足"
     ]
   },
+  "nearbyDimensions": [
+    {
+      "id": "nb_feature",
+      "name": "特色标签",
+      "icon": "✨",
+      "tags": [
+        "配送快",
+        "包装扎实",
+        "深夜营业",
+        "性价比高",
+        "一人食友好",
+        "适合聚餐",
+        "份量足"
+      ]
+    }
+  ],
   "todayMenuIds": [],
   "recipes": [
     {
@@ -237,22 +253,22 @@
   ],
   "nearby": [
     {
-      "id": "n_1797422403608",
-      "name": "amah阿嫲小炒",
       "serviceType": "外卖",
-      "category": "家常中餐",
-      "status": "偶尔解馋",
-      "price": "23",
-      "rating": 4,
-      "distance": "外卖",
       "deliveryPlatform": "美团外卖",
       "deliveryInfo": "30min",
+      "rating": 4,
       "tags": [
         "性价比高",
         "一人食友好"
       ],
-      "mustOrder": "话梅排骨、西湖卤鸭",
       "avoid": "品控不稳定，餐具比较廉价",
+      "id": "n_1797422403608",
+      "name": "amah阿嫲小炒",
+      "category": "家常中餐",
+      "status": "偶尔解馋",
+      "price": "23",
+      "distance": "外卖",
+      "mustOrder": "话梅排骨、西湖卤鸭",
       "notes": "",
       "url": ""
     }
