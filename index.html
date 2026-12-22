@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>娇の私人食堂 · 杨大勺掌厨版</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,18 +20,18 @@
             paper: '#FAF3E3',
             warmwhite: '#FFFDF8',
             warmborder: '#E9DFCB',
-            yolk: '#E8A838',
-            yolkdark: '#D49222',
-            creamy: '#FFF3D1',
-            terracotta: '#C85A32',
-            terracottalight: '#FCEEE9',
-            stamp: '#C85A32',
+            yolk: '#DFAB4B',
+            yolkdark: '#C99335',
+            creamy: '#F9EED6',
+            terracotta: '#B96B52',
+            terracottalight: '#F6EAE5',
+            stamp: '#B96B52',
             ink: '#4A3728',
             inkmuted: '#826F5E',
             wood: '#5E4632',
             chalkboard: '#3D4A3D',
-            sage: '#4F7057',
-            sagelight: '#EAF2EC',
+            sage: '#5F7A65',
+            sagelight: '#EBF1EC',
           },
           fontFamily: {
             sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
@@ -60,9 +61,9 @@
     ::-webkit-scrollbar-thumb:hover { background: #CBB795; }
 
     .stamp-badge {
-      border: 1.5px solid #C85A32;
-      color: #C85A32;
-      background: rgba(252, 238, 233, 0.9);
+      border: 1.5px solid #B96B52;
+      color: #B96B52;
+      background: rgba(246, 234, 229, 0.9);
       transform: rotate(-3deg);
       font-family: "Noto Serif SC", serif;
     }
@@ -183,7 +184,7 @@
             </div>
           </div>
           <div class="mt-3 text-[11px] text-inkmuted text-center">
-             
+            
           </div>
         </div>
       </div>
@@ -205,7 +206,8 @@
     </div>
 
     <footer class="text-center py-4 text-[11px] text-inkmuted border-t border-warmborder/60 bg-ivory/70">
-      娇の私人食堂     </footer>
+      娇の私人食堂
+    </footer>
   </section>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
@@ -243,17 +245,17 @@
         <!-- Right: Sync Status, Randomizer, Admin -->
         <div class="flex items-center gap-2 shrink-0">
           <button onclick="openAdminGate('github')" id="nav-sync-indicator" title="点击查看或配置云端同步"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warmwhite border border-warmborder text-[11px] text-inkmuted hover:border-yolkdark transition-colors">
+            class="hidden md:inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-warmwhite border border-warmborder text-xs font-medium text-inkmuted hover:border-yolkdark hover:text-ink transition-all shadow-sm">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span><span>本地模式</span>
           </button>
 
           <button onclick="openRandomizer()"
-            class="px-3 py-1.5 rounded-xl bg-warmwhite border border-warmborder hover:border-yolkdark hover:bg-creamy/60 text-xs sm:text-sm font-medium text-ink transition-all flex items-center gap-1.5 shadow-sm">
+            class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-warmwhite border border-warmborder hover:border-yolkdark hover:bg-creamy/60 text-xs font-medium text-ink transition-all shadow-sm">
             <span>🎲</span><span class="hidden sm:inline">随机抽签</span>
           </button>
 
           <button onclick="openAdminGate()"
-            class="px-3 py-1.5 rounded-xl bg-ivory border border-warmborder hover:bg-creamy text-xs font-medium text-inkmuted hover:text-ink transition-all flex items-center gap-1"
+            class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-ivory border border-warmborder hover:bg-creamy hover:border-yolkdark text-xs font-medium text-inkmuted hover:text-ink transition-all shadow-sm"
             title="店长后厨管理">
             <span>🔑</span><span>后厨</span>
           </button>
@@ -277,15 +279,13 @@
           </div>
           <div class="text-xs text-inkmuted flex items-center gap-2">
             <span id="recipe-count-text">共 0 道私房菜</span>
-            <span class="text-warmborder">|</span>
-            <span>点击卡片查看精装详情，或加入「今日掌厨」</span>
           </div>
         </div>
 
         <!-- Cross-Dimensional Filter Panel -->
-        <div class="bg-warmwhite border border-warmborder rounded-2xl p-4 sm:p-5 shadow-warm space-y-3.5">
-          <div class="flex flex-wrap items-center gap-2 border-b border-warmborder/70 pb-3" id="dimension-tabs"></div>
-          <div class="flex flex-wrap items-center gap-2 min-h-[32px]" id="subtag-pills"></div>
+        <!-- Cross-Dimensional Filter Panel (与周边美食本一致的平铺多行风格) -->
+        <div class="bg-warmwhite border border-warmborder rounded-2xl p-4 sm:p-5 shadow-warm space-y-3">
+          <div id="recipe-filter-rows" class="space-y-3"></div>
           <div id="active-filters-bar" class="hidden pt-2.5 border-t border-dashed border-warmborder flex flex-wrap items-center gap-2 text-xs">
             <span class="text-inkmuted font-medium">已选条件（叠加匹配）：</span>
             <div id="active-filters-list" class="flex flex-wrap items-center gap-1.5"></div>
@@ -308,25 +308,18 @@
       <section id="section-chef" class="hidden space-y-6">
         <!-- Chef Top Action Bar -->
         <div class="bg-warmwhite border border-warmborder rounded-2xl p-4 sm:p-5 shadow-warm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="font-serif-title text-xl font-bold text-ink">👨‍🍳 今日掌厨工作台</h2>
-              <span id="chef-summary-pill" class="px-2.5 py-0.5 rounded-full bg-creamy text-wood text-xs font-semibold">0 道菜</span>
-            </div>
-            <p class="text-xs text-inkmuted mt-1">专为杨大勺打造的备菜清单与视频跟做模式，支持 B站链接站内直接播放</p>
+          <div class="flex items-center gap-2">
+            <h2 class="font-serif-title text-xl font-bold text-ink">👨‍🍳 今日掌厨工作台</h2>
+            <span id="chef-summary-pill" class="px-2.5 py-0.5 rounded-full bg-creamy text-wood text-xs font-semibold">0 道菜</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="syncTodayMenuToCloud()"
               class="px-3.5 py-2 rounded-xl bg-sage hover:bg-sage/90 text-white text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
-              <span>📌</span><span>同步今日菜单到云端</span>
-            </button>
-            <button onclick="copyChefDirectLink()"
-              class="px-3.5 py-2 rounded-xl bg-yolk hover:bg-yolkdark text-ink text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
-              <span>🔗</span><span>复制掌厨直达链接</span>
+              <span>📌</span><span>同步菜单</span>
             </button>
             <button onclick="copyWechatMenu()"
               class="px-3.5 py-2 rounded-xl bg-warmwhite hover:bg-creamy border border-warmborder text-ink text-xs font-medium transition-colors flex items-center gap-1.5">
-              <span>📋</span><span>复制微信文字菜单</span>
+              <span>📋</span><span>文字菜单</span>
             </button>
             <button onclick="clearTodayMenu()"
               class="px-3 py-2 rounded-xl text-xs text-inkmuted hover:text-terracotta hover:bg-terracottalight/50 transition-colors">
@@ -388,21 +381,21 @@
         <!-- Multi-dimensional Nearby Filter Panel -->
         <div class="bg-warmwhite border border-warmborder rounded-2xl p-4 sm:p-5 shadow-warm space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-inkmuted w-14 shrink-0">就餐方式：</span>
+            <span class="text-xs font-semibold text-inkmuted w-20 shrink-0">🍽️ 就餐方式：</span>
             <div id="nearby-service-pills" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-warmborder/60">
-            <span class="text-xs font-semibold text-inkmuted w-14 shrink-0">打卡状态：</span>
+          <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-warmborder/60">
+            <span class="text-xs font-semibold text-inkmuted w-20 shrink-0">🔖 打卡状态：</span>
             <div id="nearby-status-pills" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-warmborder/60">
-            <span class="text-xs font-semibold text-inkmuted w-14 shrink-0">美食品类：</span>
+          <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-warmborder/60">
+            <span class="text-xs font-semibold text-inkmuted w-20 shrink-0">🍜 美食品类：</span>
             <div id="nearby-category-pills" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-warmborder/60">
-            <span class="text-xs font-semibold text-inkmuted w-14 shrink-0">特色标签：</span>
-            <div id="nearby-feature-pills" class="flex flex-wrap items-center gap-1.5"></div>
-            <button id="nearby-clear-btn" onclick="clearNearbyFilters()" class="hidden ml-auto text-xs text-terracotta hover:underline font-medium">清空筛选</button>
+          <div id="nearby-dimension-rows" class="space-y-3"></div>
+          <div id="nearby-active-bar" class="hidden pt-2.5 border-t border-dashed border-warmborder flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-inkmuted">已启用多条件筛选</span>
+            <button id="nearby-clear-btn" onclick="clearNearbyFilters()" class="text-terracotta hover:underline font-medium px-2 py-0.5">清空筛选</button>
           </div>
         </div>
 
@@ -474,7 +467,7 @@
           <span class="text-lg">👨‍🍳</span>
           <div>
             <h2 class="font-serif-title text-base font-bold leading-none">后厨管理工作台</h2>
-            <p class="text-[11px] text-ivory/70 mt-0.5">菜品与周边维护 </p>
+            <p class="text-[11px] text-ivory/70 mt-0.5">菜品与周边维护</p>
           </div>
         </div>
         <button onclick="closeModal('admin-modal')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition-colors">关闭返回前台</button>
@@ -501,6 +494,23 @@
       </div>
       <form id="recipe-form" onsubmit="saveRecipe(event)" class="p-6 overflow-y-auto space-y-4 text-sm">
         <input type="hidden" id="r-id" />
+
+        <!-- AI 智能识别区（支持纯链接抓取 或 链接+简介/评论配方） -->
+        <div class="bg-creamy/50 border border-yolk/40 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-semibold text-wood flex items-center justify-between gap-2">
+            <span>✨ 粘贴视频链接（自动抓取）或「链接 + 简介/评论配方」</span>
+            <span id="ai-parse-status" class="text-[11px] font-normal text-inkmuted shrink-0">支持自动勾选标签</span>
+          </div>
+          <textarea id="ai-parse-input" rows="2" placeholder="方式1：直接贴 B站/下厨房 链接&#10;方式2：把抖音/小红书链接和评论区配方一起粘贴进来..."
+            class="w-full px-3 py-2 rounded-xl border border-warmborder bg-warmwhite focus:outline-none focus:border-yolkdark text-xs resize-y"></textarea>
+          <div class="flex justify-end">
+            <button id="btn-ai-parse" type="button" onclick="smartParseRecipe()"
+              class="px-4 py-1.5 rounded-xl bg-ink hover:bg-wood text-ivory font-semibold text-xs transition-colors shadow-sm">
+              ✨ 一键识别填表
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-medium text-inkmuted mb-1">菜品名称 <span class="text-terracotta">*</span></label>
@@ -515,7 +525,15 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-inkmuted mb-1">封面配图（可选，上传本地图将自动压缩）</label>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <label class="text-xs font-medium text-inkmuted">封面配图（可选，上传本地图将自动压缩）</label>
+            <div class="flex items-center gap-3 text-[11px]">
+              <a href="https://snapany.com/zh/bilibili-video-downloader" target="_blank" rel="noopener noreferrer"
+                class="text-inkmuted hover:text-terracotta transition-colors">📺 提取B站封面 ↗</a>
+              <a href="https://xhs.fasthub.dev/zh" target="_blank" rel="noopener noreferrer"
+                class="text-inkmuted hover:text-terracotta transition-colors">📕 提取小红书封面 ↗</a>
+            </div>
+          </div>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="r-image" type="text" placeholder="粘贴图片链接，或点击右侧上传"
               class="flex-1 px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/40 focus:bg-warmwhite focus:outline-none focus:border-yolkdark text-xs" />
@@ -664,10 +682,10 @@
           </div>
         </div>
 
-        <!-- Feature Tags -->
-        <div class="space-y-1.5">
-          <label class="block text-xs font-semibold text-ink">特色标签（可多选）</label>
-          <div id="n-features-selector" class="flex flex-wrap gap-1.5 bg-ivory/50 p-3 rounded-xl border border-warmborder/80"></div>
+        <!-- Multi-dimensional Tags (与菜品弹窗一致的多维度标签选择) -->
+        <div class="space-y-2 pt-2 border-t border-warmborder/70">
+          <label class="block text-xs font-semibold text-ink">多维度分类标签（可跨维度多选）</label>
+          <div id="n-tags-selector" class="space-y-2 bg-ivory/50 p-3.5 rounded-xl border border-warmborder/80"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -791,6 +809,9 @@
         { id: 'time', name: '耗时难度', icon: '⏱️', tags: ['15分钟快手', '30分钟家常', '周末硬菜'] },
       ],
       spotConfig: JSON.parse(JSON.stringify(DEFAULT_SPOT_CONFIG)),
+      nearbyDimensions: [
+        { id: 'nb_feature', name: '特色标签', icon: '✨', tags: ['配送快', '包装扎实', '深夜营业', '性价比高', '一人食友好', '适合聚餐', '份量足'] },
+      ],
       todayMenuIds: ['r1', 'r2'],
       recipes: [
         {
@@ -1028,11 +1049,16 @@
         featureTags: Array.isArray(rawSpotCfg.featureTags) && rawSpotCfg.featureTags.length ? rawSpotCfg.featureTags : [...DEFAULT_SPOT_CONFIG.featureTags],
       };
 
+      const rawNearbyDims = Array.isArray(parsed.nearbyDimensions) && parsed.nearbyDimensions.length > 0
+        ? parsed.nearbyDimensions
+        : [{ id: 'nb_feature', name: '特色标签', icon: '✨', tags: [...mergedSpotConfig.featureTags] }];
+
       return {
         settings: mergedSettings,
         stampTags: Array.isArray(parsed.stampTags) && parsed.stampTags.length ? parsed.stampTags : [...DEFAULT_DATA.stampTags],
         dimensions: rawDims,
         spotConfig: mergedSpotConfig,
+        nearbyDimensions: rawNearbyDims,
         todayMenuIds: Array.isArray(parsed.todayMenuIds) ? parsed.todayMenuIds : [],
         recipes: rawRecipes,
         nearby: normalizedNearby,
@@ -1169,6 +1195,7 @@
           stampTags: data.stampTags,
           dimensions: data.dimensions,
           spotConfig: data.spotConfig,
+          nearbyDimensions: data.nearbyDimensions,
           todayMenuIds: data.todayMenuIds,
           recipes: data.recipes,
           nearby: data.nearby,
@@ -1327,46 +1354,38 @@
 
     function detectVideoPlatform(url = '') {
       const u = String(url).toLowerCase();
-      if (u.includes('bilibili.com') || u.includes('b23.tv')) return { name: 'B站教程', badge: 'bg-[#FB7299]/15 text-[#FB7299] border-[#FB7299]/35', icon: '📺' };
-      if (u.includes('douyin.com')) return { name: '抖音教程', badge: 'bg-stone-800 text-white border-stone-800', icon: '🎵' };
-      if (u.includes('xiaohongshu.com') || u.includes('xhslink.com')) return { name: '小红书教程', badge: 'bg-[#FF2442]/15 text-[#FF2442] border-[#FF2442]/35', icon: '📕' };
-      if (u.includes('youtube.com') || u.includes('youtu.be')) return { name: 'YouTube', badge: 'bg-red-50 text-red-600 border-red-200', icon: '▶️' };
+      if (u.includes('bilibili.com') || u.includes('b23.tv')) return { name: 'B站教程', badge: 'bg-[#D4728C]/15 text-[#B85670] border-[#D4728C]/35', icon: '📺' };
+      if (u.includes('douyin.com')) return { name: '抖音教程', badge: 'bg-[#57504B] text-ivory border-[#57504B]', icon: '🎵' };
+      if (u.includes('xiaohongshu.com') || u.includes('xhslink.com')) return { name: '小红书教程', badge: 'bg-[#CF5A65]/15 text-[#B54853] border-[#CF5A65]/35', icon: '📕' };
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return { name: 'YouTube', badge: 'bg-[#C85A5A]/15 text-[#A84444] border-[#C85A5A]/30', icon: '▶️' };
       return { name: '打开视频教程', badge: 'bg-yolk text-ink border-yolkdark/40', icon: '🎬' };
     }
 
     // ==================== RECIPES ====================
     function renderDimensionTabs() {
-      document.getElementById('dimension-tabs').innerHTML = data.dimensions.map(dim => {
-        const isActive = ui.activeDimension === dim.id;
-        const count = dim.tags.filter(t => ui.selectedTags.includes(t)).length;
-        return `
-          <button onclick="selectDimension('${dim.id}')"
-            class="px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 ${
-              isActive ? 'bg-yolk text-ink shadow-sm' : 'bg-ivory text-inkmuted hover:bg-creamy/70 hover:text-ink'
-            }">
-            <span>${escapeHtml(dim.icon || '🏷️')}</span><span>${escapeHtml(dim.name)}</span>
-            ${count > 0 ? `<span class="ml-0.5 px-1.5 rounded-full text-[11px] font-semibold ${isActive ? 'bg-ink text-ivory' : 'bg-terracotta text-white'}">${count}</span>` : ''}
-          </button>
-        `;
-      }).join('');
+      const box = document.getElementById('recipe-filter-rows');
+      if (!box) return;
+      box.innerHTML = data.dimensions.map((dim, idx) => `
+        <div class="flex flex-wrap items-center gap-2 ${idx > 0 ? 'pt-2.5 border-t border-warmborder/60' : ''}">
+          <span class="text-xs font-semibold text-inkmuted w-20 shrink-0">${escapeHtml(dim.icon || '🏷️')} ${escapeHtml(dim.name)}：</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${dim.tags.map(tag => {
+              const sel = ui.selectedTags.includes(tag);
+              return `
+                <button onclick="toggleRecipeTag('${escapeHtml(tag)}')"
+                  class="px-3 py-1 rounded-full text-xs font-medium border transition-all ${
+                    sel ? 'bg-terracotta text-white border-terracotta shadow-sm' : 'bg-warmwhite text-inkmuted border-warmborder hover:border-yolkdark hover:text-ink'
+                  }">${sel ? '✓ ' : ''}${escapeHtml(tag)}</button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
     }
 
-    function selectDimension(dimId) { ui.activeDimension = dimId; renderDimensionTabs(); renderSubtagPills(); }
+    function selectDimension(dimId) { ui.activeDimension = dimId; renderDimensionTabs(); }
 
-    function renderSubtagPills() {
-      const dim = data.dimensions.find(d => d.id === ui.activeDimension) || data.dimensions[0];
-      const box = document.getElementById('subtag-pills');
-      if (!dim) { box.innerHTML = ''; return; }
-      box.innerHTML = dim.tags.map(tag => {
-        const sel = ui.selectedTags.includes(tag);
-        return `
-          <button onclick="toggleRecipeTag('${escapeHtml(tag)}')"
-            class="px-3 py-1 rounded-full text-xs font-medium border transition-all ${
-              sel ? 'bg-terracotta text-white border-terracotta shadow-sm' : 'bg-warmwhite text-inkmuted border-warmborder hover:border-yolkdark hover:text-ink'
-            }">${sel ? '✓ ' : ''}${escapeHtml(tag)}</button>
-        `;
-      }).join('');
-    }
+    function renderSubtagPills() {}
 
     function toggleRecipeTag(tag) {
       ui.selectedTags = ui.selectedTags.includes(tag) ? ui.selectedTags.filter(t => t !== tag) : [...ui.selectedTags, tag];
@@ -1848,18 +1867,29 @@
           }">${escapeHtml(cat)}</button>
       `).join('');
 
-      document.getElementById('nearby-feature-pills').innerHTML = data.spotConfig.featureTags.map(tag => {
-        const sel = ui.nearbyFeatures.includes(tag);
-        return `
-          <button onclick="toggleNearbyFeature('${escapeHtml(tag)}')"
-            class="px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
-              sel ? 'bg-sage text-white border-sage shadow-sm' : 'bg-ivory text-inkmuted border-warmborder hover:border-yolkdark'
-            }">${sel ? '✓ ' : ''}${escapeHtml(tag)}</button>
-        `;
-      }).join('');
+      const dimRows = document.getElementById('nearby-dimension-rows');
+      if (dimRows) {
+        dimRows.innerHTML = (data.nearbyDimensions || []).map(dim => `
+          <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-warmborder/60">
+            <span class="text-xs font-semibold text-inkmuted w-20 shrink-0">${escapeHtml(dim.icon || '✨')} ${escapeHtml(dim.name)}：</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${(dim.tags || []).map(tag => {
+                const sel = ui.nearbyFeatures.includes(tag);
+                return `
+                  <button onclick="toggleNearbyFeature('${escapeHtml(tag)}')"
+                    class="px-3 py-1 rounded-full text-xs font-medium border transition-all ${
+                      sel ? 'bg-sage text-white border-sage shadow-sm' : 'bg-warmwhite text-inkmuted border-warmborder hover:border-yolkdark hover:text-ink'
+                    }">${sel ? '✓ ' : ''}${escapeHtml(tag)}</button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
 
       const hasFilter = ui.nearbyService !== '全部' || ui.nearbyStatus !== '全部' || ui.nearbyCategory !== '全部' || ui.nearbyFeatures.length > 0;
-      document.getElementById('nearby-clear-btn').classList.toggle('hidden', !hasFilter);
+      const activeBar = document.getElementById('nearby-active-bar');
+      if (activeBar) activeBar.classList.toggle('hidden', !hasFilter);
     }
 
     function setNearbyService(s) { ui.nearbyService = s; renderNearbyFilters(); renderNearby(); }
@@ -2148,7 +2178,7 @@
             <div class="space-y-4">
               <h3 class="font-serif-title text-base font-bold text-ink border-b border-warmborder pb-2">🍳 私人菜单 · 分类与印章管理</h3>
               <form onsubmit="addDimension(event)" class="bg-ivory border border-warmborder rounded-2xl p-4 space-y-2.5">
-                <div class="text-xs font-semibold text-ink">＋ 新增一级分类维度</div>
+                <div class="text-xs font-semibold text-ink">＋ 新增私人菜单一级分类维度</div>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
                   <input id="new-dim-icon" type="text" value="🏷️" class="sm:col-span-2 px-3 py-2 rounded-xl border border-warmborder bg-warmwhite" />
                   <input id="new-dim-name" type="text" required placeholder="一级分类名（如：烹饪方式）" class="sm:col-span-4 px-3 py-2 rounded-xl border border-warmborder bg-warmwhite" />
@@ -2157,44 +2187,78 @@
                 </div>
               </form>
 
-              <div class="space-y-3">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 ${data.dimensions.map(dim => `
-                  <div class="border border-warmborder rounded-2xl p-4 bg-warmwhite space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="font-semibold text-sm text-ink flex items-center gap-1.5">
-                        <span>${escapeHtml(dim.icon || '🏷️')}</span>
-                        <input type="text" value="${escapeHtml(dim.name)}" onchange="renameDimension('${dim.id}', this.value)"
-                          class="px-2 py-0.5 rounded-lg border border-transparent hover:border-warmborder focus:border-yolkdark focus:bg-ivory/50 focus:outline-none font-semibold text-sm" />
+                  <div class="border border-warmborder rounded-2xl p-4 bg-warmwhite space-y-2.5 flex flex-col justify-between">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="font-semibold text-xs text-ink flex items-center gap-1.5 flex-1 min-w-0">
+                          <span>${escapeHtml(dim.icon || '🏷️')}</span>
+                          <input type="text" value="${escapeHtml(dim.name)}" onchange="renameDimension('${dim.id}', this.value)"
+                            class="w-full px-1.5 py-0.5 rounded-lg border border-transparent hover:border-warmborder focus:border-yolkdark focus:bg-ivory/50 focus:outline-none font-semibold text-xs text-ink" />
+                        </div>
+                        <button onclick="deleteDimension('${dim.id}')" class="text-[11px] text-inkmuted hover:text-terracotta shrink-0">删除</button>
                       </div>
-                      <button onclick="deleteDimension('${dim.id}')" class="text-xs text-inkmuted hover:text-terracotta">删除此分类</button>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${dim.tags.map(tag => `
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ivory border border-warmborder text-xs text-ink">
+                            ${escapeHtml(tag)} <button onclick="removeSubTag('${dim.id}', '${escapeHtml(tag)}')" class="text-inkmuted hover:text-terracotta ml-0.5">×</button>
+                          </span>
+                        `).join('')}
+                      </div>
                     </div>
-                    <div class="flex flex-wrap gap-1.5">
-                      ${dim.tags.map(tag => `
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ivory border border-warmborder text-xs text-ink">
-                          ${escapeHtml(tag)} <button onclick="removeSubTag('${dim.id}', '${escapeHtml(tag)}')" class="text-inkmuted hover:text-terracotta ml-0.5">×</button>
-                        </span>
-                      `).join('')}
-                    </div>
-                    <form onsubmit="addSubTag(event, '${dim.id}')" class="flex gap-2 max-w-xs">
-                      <input type="text" required placeholder="新增二级标签..." class="flex-1 px-3 py-1 rounded-xl border border-warmborder bg-ivory/50 text-xs" />
-                      <button type="submit" class="px-3 py-1 rounded-xl bg-creamy hover:bg-yolk text-ink text-xs font-medium">＋ 添加</button>
+                    <form onsubmit="addSubTag(event, '${dim.id}')" class="flex gap-2 pt-1">
+                      <input type="text" required placeholder="输入新标签..." class="flex-1 px-3 py-1 rounded-xl border border-warmborder bg-ivory/50 text-xs" />
+                      <button type="submit" class="px-3 py-1 rounded-xl bg-creamy hover:bg-yolk text-ink text-xs font-medium shrink-0">＋ 添加</button>
                     </form>
                   </div>
                 `).join('')}
+                ${renderTagListEditor('🔖 菜品印章角标（招牌/快手/下饭）', data.stampTags, 'addStampTag', 'removeStampTag')}
               </div>
-
-              <!-- Dish Stamp Tags -->
-              ${renderTagListEditor('菜品印章角标（如招牌、快手、下饭）', data.stampTags, 'addStampTag', 'removeStampTag')}
             </div>
 
             <!-- Section B: Nearby Food Tags -->
             <div class="space-y-4">
-              <h3 class="font-serif-title text-base font-bold text-ink border-b border-warmborder pb-2">📍 周边美食本 · 品类、状态、外卖平台与特色标签</h3>
+              <h3 class="font-serif-title text-base font-bold text-ink border-b border-warmborder pb-2">📍 周边美食本 · 分类与基础标签管理</h3>
+              <form onsubmit="addNearbyDimension(event)" class="bg-ivory border border-warmborder rounded-2xl p-4 space-y-2.5">
+                <div class="text-xs font-semibold text-ink">＋ 新增周边美食一级分类维度</div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
+                  <input id="new-nb-dim-icon" type="text" value="✨" class="sm:col-span-2 px-3 py-2 rounded-xl border border-warmborder bg-warmwhite" />
+                  <input id="new-nb-dim-name" type="text" required placeholder="一级分类名（如：就餐场景）" class="sm:col-span-4 px-3 py-2 rounded-xl border border-warmborder bg-warmwhite" />
+                  <input id="new-nb-dim-tags" type="text" required placeholder="初始二级标签，用顿号分隔" class="sm:col-span-4 px-3 py-2 rounded-xl border border-warmborder bg-warmwhite" />
+                  <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-yolk hover:bg-yolkdark text-ink font-semibold">添加维度</button>
+                </div>
+              </form>
+
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${renderTagListEditor('周边美食品类', data.spotConfig.categories, "addSpotConfigItem('categories')", "removeSpotConfigItem('categories')")}
-                ${renderTagListEditor('打卡状态印章', data.spotConfig.statuses, "addSpotConfigItem('statuses')", "removeSpotConfigItem('statuses')")}
-                ${renderTagListEditor('外卖平台列表', data.spotConfig.platforms, "addSpotConfigItem('platforms')", "removeSpotConfigItem('platforms')")}
-                ${renderTagListEditor('周边特色标签', data.spotConfig.featureTags, "addSpotConfigItem('featureTags')", "removeSpotConfigItem('featureTags')")}
+                ${(data.nearbyDimensions || []).map(dim => `
+                  <div class="border border-warmborder rounded-2xl p-4 bg-warmwhite space-y-2.5 flex flex-col justify-between">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="font-semibold text-xs text-ink flex items-center gap-1.5 flex-1 min-w-0">
+                          <span>${escapeHtml(dim.icon || '✨')}</span>
+                          <input type="text" value="${escapeHtml(dim.name)}" onchange="renameNearbyDimension('${dim.id}', this.value)"
+                            class="w-full px-1.5 py-0.5 rounded-lg border border-transparent hover:border-warmborder focus:border-yolkdark focus:bg-ivory/50 focus:outline-none font-semibold text-xs text-ink" />
+                        </div>
+                        <button onclick="deleteNearbyDimension('${dim.id}')" class="text-[11px] text-inkmuted hover:text-terracotta shrink-0">删除</button>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${(dim.tags || []).map(tag => `
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ivory border border-warmborder text-xs text-ink">
+                            ${escapeHtml(tag)} <button onclick="removeNearbySubTag('${dim.id}', '${escapeHtml(tag)}')" class="text-inkmuted hover:text-terracotta ml-0.5">×</button>
+                          </span>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <form onsubmit="addNearbySubTag(event, '${dim.id}')" class="flex gap-2 pt-1">
+                      <input type="text" required placeholder="输入新标签..." class="flex-1 px-3 py-1 rounded-xl border border-warmborder bg-ivory/50 text-xs" />
+                      <button type="submit" class="px-3 py-1 rounded-xl bg-creamy hover:bg-yolk text-ink text-xs font-medium shrink-0">＋ 添加</button>
+                    </form>
+                  </div>
+                `).join('')}
+                ${renderTagListEditor('🍜 周边美食品类', data.spotConfig.categories, "addSpotConfigItem('categories')", "removeSpotConfigItem('categories')")}
+                ${renderTagListEditor('🔖 打卡状态印章', data.spotConfig.statuses, "addSpotConfigItem('statuses')", "removeSpotConfigItem('statuses')")}
+                ${renderTagListEditor('🛵 外卖平台列表', data.spotConfig.platforms, "addSpotConfigItem('platforms')", "removeSpotConfigItem('platforms')")}
               </div>
             </div>
           </div>
@@ -2282,6 +2346,25 @@
                 </label>
               </div>
             </div>
+
+            <div class="pt-5 border-t border-warmborder space-y-3">
+              <div class="text-xs font-semibold text-ink">✨ AI 视频/文案自动填表配置（仅存本地）</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-inkmuted mb-1">API Key（推荐智谱开放平台免费 Key）</label>
+                  <input id="ai-api-key" type="password" value="${escapeHtml(localStorage.getItem('jiao_ai_key') || '')}" placeholder="粘贴 API Key..." class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/40 font-mono text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-inkmuted mb-1">接口地址 (Base URL)</label>
+                  <input id="ai-base-url" type="text" value="${escapeHtml(localStorage.getItem('jiao_ai_url') || 'https://open.bigmodel.cn/api/paas/v4/chat/completions')}" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/40 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-inkmuted mb-1">模型名称</label>
+                  <input id="ai-model" type="text" value="${escapeHtml(localStorage.getItem('jiao_ai_model') || 'glm-4-flash')}" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/40 text-xs" />
+                </div>
+              </div>
+              <button type="button" onclick="saveAiConfig()" class="px-5 py-2 rounded-xl bg-yolk hover:bg-yolkdark text-ink font-semibold text-xs shadow-sm">💾 保存 AI 配置</button>
+            </div>
           </div>
         `;
       }
@@ -2353,18 +2436,55 @@
       if (dim) { dim.tags = dim.tags.filter(t => t !== tag); ui.selectedTags = ui.selectedTags.filter(t => t !== tag); persistLocal(true); renderAll(); }
     }
 
+    function addNearbyDimension(e) {
+      e.preventDefault();
+      const icon = document.getElementById('new-nb-dim-icon').value.trim() || '✨';
+      const name = document.getElementById('new-nb-dim-name').value.trim();
+      const tags = document.getElementById('new-nb-dim-tags').value.trim().split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean);
+      if (!name || tags.length === 0) return;
+      if (!Array.isArray(data.nearbyDimensions)) data.nearbyDimensions = [];
+      data.nearbyDimensions.push({ id: 'nb_dim_' + Date.now(), name, icon, tags });
+      persistLocal(true); renderAll(); showToast(`已新增周边一级分类「${name}」`);
+    }
+
+    function renameNearbyDimension(dimId, newName) {
+      const dim = (data.nearbyDimensions || []).find(d => d.id === dimId);
+      if (dim && newName.trim()) { dim.name = newName.trim(); persistLocal(true); renderNearbyFilters(); }
+    }
+
+    function deleteNearbyDimension(dimId) {
+      if (!data.nearbyDimensions || data.nearbyDimensions.length <= 1) { showToast('至少保留一个周边一级分类'); return; }
+      const target = data.nearbyDimensions.find(d => d.id === dimId);
+      if (target) ui.nearbyFeatures = ui.nearbyFeatures.filter(t => !(target.tags || []).includes(t));
+      data.nearbyDimensions = data.nearbyDimensions.filter(d => d.id !== dimId);
+      persistLocal(true); renderAll(); showToast('已删除该周边分类维度');
+    }
+
+    function addNearbySubTag(e, dimId) {
+      e.preventDefault();
+      const inp = e.target.querySelector('input');
+      const tag = inp.value.trim();
+      const dim = (data.nearbyDimensions || []).find(d => d.id === dimId);
+      if (dim && tag && !dim.tags.includes(tag)) { dim.tags.push(tag); inp.value = ''; persistLocal(true); renderAll(); }
+    }
+
+    function removeNearbySubTag(dimId, tag) {
+      const dim = (data.nearbyDimensions || []).find(d => d.id === dimId);
+      if (dim) { dim.tags = dim.tags.filter(t => t !== tag); ui.nearbyFeatures = ui.nearbyFeatures.filter(t => t !== tag); persistLocal(true); renderAll(); }
+    }
+
     function saveDecorSettings(e) {
       e.preventDefault();
-      data.settings.title = document.getElementById('set-title').value.trim() || DEFAULT_DATA.settings.title;
-      data.settings.subtitle = document.getElementById('set-subtitle').value.trim();
-      data.settings.chalkboard = document.getElementById('set-chalkboard').value.trim();
-      data.settings.passcode = document.getElementById('set-passcode').value.trim() || '1234';
+      data.settings.title = document.getElementById('set-title')?.value.trim() || DEFAULT_DATA.settings.title;
+      data.settings.subtitle = document.getElementById('set-subtitle')?.value.trim() || '';
+      data.settings.chalkboard = document.getElementById('set-chalkboard')?.value.trim() || '';
+      data.settings.passcode = document.getElementById('set-passcode')?.value.trim() || '1234';
       data.settings.greetings = {
-        morning: document.getElementById('g-morning').value.trim() || DEFAULT_GREETINGS.morning,
-        noon: document.getElementById('g-noon').value.trim() || DEFAULT_GREETINGS.noon,
-        afternoon: document.getElementById('g-afternoon').value.trim() || DEFAULT_GREETINGS.afternoon,
-        evening: document.getElementById('g-evening').value.trim() || DEFAULT_GREETINGS.evening,
-        night: document.getElementById('g-night').value.trim() || DEFAULT_GREETINGS.night,
+        morning: document.getElementById('g-morning')?.value.trim() || DEFAULT_GREETINGS.morning,
+        noon: document.getElementById('g-noon')?.value.trim() || DEFAULT_GREETINGS.noon,
+        afternoon: document.getElementById('g-afternoon')?.value.trim() || DEFAULT_GREETINGS.afternoon,
+        evening: document.getElementById('g-evening')?.value.trim() || DEFAULT_GREETINGS.evening,
+        night: document.getElementById('g-night')?.value.trim() || DEFAULT_GREETINGS.night,
       };
       persistLocal(true); updateDynamicGreeting(); renderHome(); showToast('食堂装修与文案设置已保存');
     }
@@ -2385,12 +2505,17 @@
 
     // ==================== RECIPE & NEARBY CRUD MODALS ====================
     function openRecipeModal(id = null) {
-      document.getElementById('recipe-form').reset();
-      document.getElementById('r-id').value = '';
+      const form = document.getElementById('recipe-form');
+      if (form) form.reset();
+      const idEl = document.getElementById('r-id');
+      if (idEl) idEl.value = '';
       clearImageField('r-image', 'r-image-preview');
 
-      document.getElementById('r-stamp').innerHTML = `<option value="">无印章</option>` +
-        data.stampTags.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      const stampEl = document.getElementById('r-stamp');
+      if (stampEl) {
+        stampEl.innerHTML = `<option value="">无印章</option>` +
+          data.stampTags.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      }
 
       const r = id ? data.recipes.find(item => item.id === id) : null;
       if (r) {
@@ -2414,7 +2539,7 @@
         document.getElementById('r-difficulty').value = '30分钟家常';
         renderRecipeTagSelector([]);
       }
-      document.getElementById('recipe-modal').classList.remove('hidden');
+      document.getElementById('recipe-modal')?.classList.remove('hidden');
     }
 
     function renderRecipeTagSelector(selected = []) {
@@ -2465,51 +2590,73 @@
     }
 
     function openNearbyModal(id = null) {
-      document.getElementById('nearby-form').reset();
-      document.getElementById('n-id').value = '';
+      const form = document.getElementById('nearby-form');
+      if (form) form.reset();
+      const setVal = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
+      setVal('n-id', '');
 
-      document.getElementById('n-category').innerHTML = data.spotConfig.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      document.getElementById('n-status').innerHTML = data.spotConfig.statuses.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      document.getElementById('n-platform').innerHTML = `<option value="">选择外卖平台</option>` +
-        data.spotConfig.platforms.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      const catEl = document.getElementById('n-category');
+      if (catEl) {
+        catEl.innerHTML = (data.spotConfig.categories || []).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      }
+      const statusEl = document.getElementById('n-status');
+      if (statusEl) {
+        statusEl.innerHTML = (data.spotConfig.statuses || []).map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      }
+      const platEl = document.getElementById('n-platform');
+      if (platEl) {
+        platEl.innerHTML = `<option value="">选择外卖平台</option>` +
+          (data.spotConfig.platforms || []).map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      }
 
       const n = id ? data.nearby.find(item => item.id === id) : null;
       const selTags = n ? (n.tags || []) : [];
-      document.getElementById('n-features-selector').innerHTML = data.spotConfig.featureTags.map(tag => `
-        <label class="cursor-pointer select-none">
-          <input type="checkbox" name="n-feat" value="${escapeHtml(tag)}" ${selTags.includes(tag) ? 'checked' : ''} class="peer hidden" />
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs border border-warmborder bg-warmwhite text-inkmuted peer-checked:bg-sage peer-checked:text-white peer-checked:border-sage transition-colors">${escapeHtml(tag)}</span>
-        </label>
-      `).join('');
+      const tagsBox = document.getElementById('n-tags-selector');
+      if (tagsBox) {
+        tagsBox.innerHTML = (data.nearbyDimensions || []).map(dim => `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-inkmuted w-16 shrink-0">${escapeHtml(dim.name)}：</span>
+            ${(dim.tags || []).map(tag => `
+              <label class="cursor-pointer select-none">
+                <input type="checkbox" name="n-tag" value="${escapeHtml(tag)}" ${selTags.includes(tag) ? 'checked' : ''} class="peer hidden" />
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs border border-warmborder bg-warmwhite text-inkmuted peer-checked:bg-sage peer-checked:text-white peer-checked:border-sage transition-colors">${escapeHtml(tag)}</span>
+              </label>
+            `).join('')}
+          </div>
+        `).join('');
+      }
 
+      const titleEl = document.getElementById('nearby-modal-title');
       if (n) {
-        document.getElementById('nearby-modal-title').textContent = '编辑周边店铺 / 外卖';
-        document.getElementById('n-id').value = n.id;
-        document.getElementById('n-name').value = n.name || '';
-        document.getElementById('n-service').value = n.serviceType || '堂食';
-        document.getElementById('n-category').value = n.category || data.spotConfig.categories[0];
-        document.getElementById('n-status').value = n.status || data.spotConfig.statuses[0];
-        document.getElementById('n-price').value = n.price || '';
-        document.getElementById('n-rating').value = n.rating || 4;
-        document.getElementById('n-distance').value = n.distance || '';
-        document.getElementById('n-platform').value = n.deliveryPlatform || '';
-        document.getElementById('n-delivery-info').value = n.deliveryInfo || '';
-        document.getElementById('n-mustorder').value = n.mustOrder || '';
-        document.getElementById('n-avoid').value = n.avoid || '';
-        document.getElementById('n-notes').value = n.notes || '';
-        document.getElementById('n-url').value = n.url || '';
+        if (titleEl) titleEl.textContent = '编辑周边店铺 / 外卖';
+        setVal('n-id', n.id);
+        setVal('n-name', n.name || '');
+        setVal('n-service', n.serviceType || '堂食');
+        setVal('n-category', n.category || (data.spotConfig.categories && data.spotConfig.categories[0]) || '');
+        setVal('n-status', n.status || (data.spotConfig.statuses && data.spotConfig.statuses[0]) || '');
+        setVal('n-price', n.price || '');
+        setVal('n-rating', n.rating || 4);
+        setVal('n-distance', n.distance || '');
+        setVal('n-platform', n.deliveryPlatform || '');
+        setVal('n-delivery-info', n.deliveryInfo || '');
+        setVal('n-mustorder', n.mustOrder || '');
+        setVal('n-avoid', n.avoid || '');
+        setVal('n-notes', n.notes || '');
+        setVal('n-url', n.url || '');
       } else {
-        document.getElementById('nearby-modal-title').textContent = '记录周边新店 / 外卖';
-        document.getElementById('n-service').value = '堂食+外卖';
+        if (titleEl) titleEl.textContent = '记录周边新店 / 外卖';
+        setVal('n-service', '堂食+外卖');
       }
       updateNearbyFormHighlight();
-      document.getElementById('nearby-modal').classList.remove('hidden');
+      document.getElementById('nearby-modal')?.classList.remove('hidden');
     }
 
     function updateNearbyFormHighlight() {
-      const val = document.getElementById('n-service').value;
+      const serviceEl = document.getElementById('n-service');
       const dBox = document.getElementById('n-dinein-box');
       const wBox = document.getElementById('n-delivery-box');
+      if (!serviceEl || !dBox || !wBox) return;
+      const val = serviceEl.value || '堂食';
       dBox.classList.toggle('opacity-45', val === '外卖');
       dBox.classList.toggle('border-yolkdark', val.includes('堂食'));
       wBox.classList.toggle('opacity-45', val === '堂食');
@@ -2518,24 +2665,24 @@
 
     function saveNearby(e) {
       e.preventDefault();
-      const id = document.getElementById('n-id').value;
-      const tags = Array.from(document.querySelectorAll('input[name="n-feat"]:checked')).map(el => el.value);
+      const id = document.getElementById('n-id')?.value || '';
+      const tags = Array.from(document.querySelectorAll('input[name="n-tag"]:checked')).map(el => el.value);
       const payload = {
         id: id || 'n_' + Date.now(),
-        name: document.getElementById('n-name').value.trim(),
-        serviceType: document.getElementById('n-service').value,
-        category: document.getElementById('n-category').value,
-        status: document.getElementById('n-status').value,
-        price: document.getElementById('n-price').value.trim(),
-        rating: parseInt(document.getElementById('n-rating').value, 10) || 4,
-        distance: document.getElementById('n-distance').value.trim(),
-        deliveryPlatform: document.getElementById('n-platform').value,
-        deliveryInfo: document.getElementById('n-delivery-info').value.trim(),
+        name: document.getElementById('n-name')?.value.trim() || '',
+        serviceType: document.getElementById('n-service')?.value || '堂食',
+        category: document.getElementById('n-category')?.value || '',
+        status: document.getElementById('n-status')?.value || '',
+        price: document.getElementById('n-price')?.value.trim() || '',
+        rating: parseInt(document.getElementById('n-rating')?.value, 10) || 4,
+        distance: document.getElementById('n-distance')?.value.trim() || '',
+        deliveryPlatform: document.getElementById('n-platform')?.value || '',
+        deliveryInfo: document.getElementById('n-delivery-info')?.value.trim() || '',
         tags,
-        mustOrder: document.getElementById('n-mustorder').value.trim(),
-        avoid: document.getElementById('n-avoid').value.trim(),
-        notes: document.getElementById('n-notes').value.trim(),
-        url: document.getElementById('n-url').value.trim(),
+        mustOrder: document.getElementById('n-mustorder')?.value.trim() || '',
+        avoid: document.getElementById('n-avoid')?.value.trim() || '',
+        notes: document.getElementById('n-notes')?.value.trim() || '',
+        url: document.getElementById('n-url')?.value.trim() || '',
       };
       if (id) {
         const idx = data.nearby.findIndex(item => item.id === id);
@@ -2609,12 +2756,19 @@
 
     function showImagePreview(src, previewId) {
       const box = document.getElementById(previewId);
-      box.querySelector('img').src = src; box.classList.remove('hidden');
+      if (!box) return;
+      const img = box.querySelector('img');
+      if (img) img.src = src;
+      box.classList.remove('hidden');
     }
     function clearImageField(inputId, previewId) {
-      document.getElementById(inputId).value = '';
+      const inp = document.getElementById(inputId);
+      if (inp) inp.value = '';
       const box = document.getElementById(previewId);
-      box.querySelector('img').src = ''; box.classList.add('hidden');
+      if (!box) return;
+      const img = box.querySelector('img');
+      if (img) img.src = '';
+      box.classList.add('hidden');
     }
 
     // ==================== UTILITIES ====================
@@ -2647,6 +2801,111 @@
         ['detail-modal', 'admin-gate-modal', 'admin-modal', 'recipe-modal', 'nearby-modal', 'random-modal', 'confirm-modal'].forEach(closeModal);
       }
     });
+
+    // ==================== AI 智能解析模块（Jina抓取 + 文本直解析） ====================
+    function saveAiConfig() {
+      localStorage.setItem('jiao_ai_key', (document.getElementById('ai-api-key')?.value || '').trim());
+      localStorage.setItem('jiao_ai_url', (document.getElementById('ai-base-url')?.value || '').trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions');
+      localStorage.setItem('jiao_ai_model', (document.getElementById('ai-model')?.value || '').trim() || 'glm-4-flash');
+      showToast('AI 配置已保存到本机 ✨');
+    }
+
+    async function smartParseRecipe() {
+      const rawInput = (document.getElementById('ai-parse-input')?.value || '').trim();
+      if (!rawInput) { showToast('请先粘贴视频链接或菜谱文案'); return; }
+
+      const apiKey = localStorage.getItem('jiao_ai_key') || '';
+      const baseUrl = localStorage.getItem('jiao_ai_url') || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+      const model = localStorage.getItem('jiao_ai_model') || 'glm-4-flash';
+      if (!apiKey) {
+        showToast('请先在「后厨 → GitHub 同步与备份」底部填好 AI 的 API Key');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ai-parse');
+      const statusEl = document.getElementById('ai-parse-status');
+      btn.disabled = true;
+
+      try {
+        const urlMatch = rawInput.match(/https?:\/\/[^\s，。！？\u4e00-\u9fa5]+/);
+        const videoUrl = urlMatch ? urlMatch[0] : '';
+        const pureText = rawInput.replace(videoUrl, '').trim();
+
+        let contentForAi = rawInput;
+        if (videoUrl && pureText.length < 25) {
+          statusEl.textContent = '🌐 正在抓取网页内容...';
+          try {
+            const jinaRes = await fetch(`https://r.jina.ai/${videoUrl}`, { headers: { 'Accept': 'text/plain' } });
+            if (jinaRes.ok) {
+              const fetchedText = await jinaRes.text();
+              if (fetchedText && fetchedText.length > 50) {
+                contentForAi = `【视频链接】${videoUrl}\n【网页抓取内容】\n${fetchedText.slice(0, 3500)}`;
+              }
+            }
+          } catch (e) {}
+        }
+
+        const existingTags = data.dimensions.flatMap(d => d.tags || []).join('、');
+        statusEl.textContent = '🤖 AI 正在整理菜谱字段...';
+
+        const prompt = `你是一个私人食堂的菜谱整理助手。请从下方内容中提取菜谱信息，严格只输出一个合法的 JSON 对象，不要包含任何多余解释或 Markdown 标记。
+JSON 字段要求（全部为字符串）：
+- "name": 简洁菜名（去掉标题党词汇）
+- "ingredients": 主要食材与关键调料，用中文顿号分隔
+- "cookware": 所需厨具（如：不粘炒锅、空气炸锅、蒸锅）
+- "flavor": 口味特点（如：酸甜下饭、麻辣鲜香）
+- "difficulty": 耗时/难度（如：15分钟快手、30分钟家常、周末硬菜）
+- "tags": 优先从现有标签库【${existingTags}】中选 2-5 个最匹配的标签，用英文逗号分隔
+- "notes": 提炼 1-2 句关键火候或避坑贴士（不超过50字）
+- "cover": 如果内容里有清晰的菜品封面图 URL 则填入，没有则留空字符串 ""
+
+待解析内容：
+${contentForAi}`;
+
+        const aiRes = await fetch(baseUrl, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0.2 })
+        });
+
+        const aiJson = await aiRes.json();
+        if (!aiRes.ok || !aiJson.choices?.[0]?.message?.content) {
+          throw new Error(aiJson.error?.message || '大模型接口调用失败');
+        }
+
+        let reply = aiJson.choices[0].message.content.trim();
+        reply = reply.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '');
+        const parsed = JSON.parse(reply);
+
+        const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+        setVal('r-name', parsed.name);
+        setVal('r-url', videoUrl);
+        setVal('r-ingredients', parsed.ingredients);
+        setVal('r-cookware', parsed.cookware);
+        setVal('r-flavor', parsed.flavor);
+        setVal('r-difficulty', parsed.difficulty);
+        setVal('r-notes', parsed.notes);
+        if (parsed.cover) {
+          setVal('r-image', parsed.cover);
+          showImagePreview(parsed.cover, 'r-image-preview');
+        }
+
+        if (parsed.tags) {
+          const aiTags = parsed.tags.split(/[,，、\s]+/).filter(Boolean);
+          document.querySelectorAll('input[name="r-tag"]').forEach(cb => {
+            cb.checked = aiTags.includes(cb.value);
+          });
+        }
+
+        statusEl.textContent = '✅ 识别完成！请核对下方信息后保存';
+        showToast('AI 已自动填表，请核对后保存 ✨');
+      } catch (err) {
+        statusEl.textContent = '❌ 识别失败';
+        showToast(`识别失败：${err.message || '请尝试连同简介/评论配方一起粘贴'}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
 
     window.onload = init;
   </script>
