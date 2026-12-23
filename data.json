@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T07:57:45.689Z",
+  "updatedAt": "2026-12-23T07:58:38.675Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -54,7 +54,8 @@
         "菌菇",
         "蔬菜",
         "豆制品",
-        "主食面点"
+        "主食面点",
+        "牛"
       ]
     },
     {
@@ -1268,9 +1269,9 @@
       "name": "沙茶嫩笋焖牛肉",
       "url": "https://www.xiaohongshu.com/discovery/item/6abc78ec000000001802aebf?source=webshare&xhsshare=pc_web&xsec_token=ABtKwfg69at7g5AO3llN7UEUp2XRLQSmaiKqLDQP0MBzw=&xsec_source=pc_share",
       "image": "",
-      "ingredients": "牛肉、嫩笋、沙茶酱、蒜、姜、生抽、蚝油、淀粉、食用油、白糖、胡椒粉、洋葱",
+      "ingredients": "牛肉、嫩笋、沙茶酱、蒜、姜、生抽、蚝油、淀粉、食用油、白糖、胡椒粉、洋葱、老豆腐",
       "flavor": "咸鲜浓郁、沙茶香浓",
-      "cookware": "不粘炒锅",
+      "cookware": "不粘炒锅或砂锅",
       "difficulty": "30分钟家常",
       "stamp": "下饭",
       "rating": 5,
