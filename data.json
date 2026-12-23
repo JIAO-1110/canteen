@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:55:09.292Z",
+  "updatedAt": "2026-12-23T05:55:31.657Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,27 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005329367",
+      "name": "虾滑肥牛卷",
+      "url": "https://www.xiaohongshu.com/discovery/item/6b224421000000001201dee3?source=webshare&xhsshare=pc_web&xsec_token=ABfXSknZ--wkTjlTGJcIvLbh3TgepT7kF43VmwTDJwiLc=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "虾滑、肥牛卷、生抽、蚝油、蒜末、葱花",
+      "flavor": "咸香鲜嫩、下饭",
+      "cookware": "不粘炒锅",
+      "difficulty": "15分钟快手",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "午饭",
+        "晚饭",
+        "猪牛羊",
+        "海鲜",
+        "15分钟快手"
+      ],
+      "notes": "肥牛卷易熟，大火快煎至变色即可，避免久煮变老；虾滑先定型再翻面。"
+    },
     {
       "id": "r_1798005307464",
       "name": "青花椒焗排骨",
