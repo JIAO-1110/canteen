@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:48:24.371Z",
+  "updatedAt": "2026-12-23T05:48:30.151Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -130,56 +130,7 @@
     }
   ],
   "todayMenuIds": [],
-  "recipes": [
-    {
-      "id": "r4",
-      "name": "空气炸锅蜜汁鸡翅",
-      "url": "https://search.bilibili.com/all?keyword=空气炸锅蜜汁鸡翅",
-      "image": "",
-      "ingredients": "鸡中翅、生姜、大蒜、蜂蜜、白芝麻、生抽",
-      "flavor": "外焦里嫩、咸甜微香",
-      "cookware": "空气炸锅",
-      "difficulty": "30分钟家常",
-      "stamp": "下饭",
-      "rating": 4,
-      "cookCount": 3,
-      "tags": [
-        "晚饭",
-        "夜宵",
-        "下午茶",
-        "一人食",
-        "双人餐",
-        "禽蛋",
-        "咸香下饭",
-        "甜口",
-        "30分钟家常"
-      ],
-      "notes": "鸡翅两面划刀腌制2小时，180度正反各10分钟，最后刷蜂蜜再烤2分钟。"
-    },
-    {
-      "id": "r5",
-      "name": "老上海葱油拌面",
-      "url": "https://search.bilibili.com/all?keyword=葱油拌面",
-      "image": "",
-      "ingredients": "细碱面、小葱、生抽、老抽、白糖",
-      "flavor": "葱香浓郁、咸香微甜",
-      "cookware": "奶锅 / 炒锅",
-      "difficulty": "15分钟快手",
-      "stamp": "快手",
-      "rating": 4,
-      "cookCount": 7,
-      "tags": [
-        "早饭",
-        "午饭",
-        "夜宵",
-        "一人食",
-        "主食面点",
-        "咸香下饭",
-        "15分钟快手"
-      ],
-      "notes": "一次可以多熬一点葱油装罐，平时煮个面5分钟就能吃上。"
-    }
-  ],
+  "recipes": [],
   "nearby": [
     {
       "serviceType": "外卖",
