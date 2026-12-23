@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:50:51.302Z",
+  "updatedAt": "2026-12-23T05:51:46.371Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,26 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005104807",
+      "name": "椒麻鸡翅",
+      "url": "https://www.xiaohongshu.com/discovery/item/6a7bbec90000000035016304?source=webshare&xhsshare=pc_web&xsec_token=ABDjYq1tD5MAhfM02mb_ikgAZu_12ULlQ-iLSrEYqpGqE=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "鸡翅、蒜、花椒、辣椒、生抽、料酒、盐",
+      "flavor": "蒜香浓郁、椒麻鲜香",
+      "cookware": "不粘炒锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "禽蛋",
+        "咸香下饭",
+        "麻辣过瘾",
+        "30分钟家常"
+      ],
+      "notes": "鸡翅先划刀腌制更入味，花椒辣椒小火煸香避免炒糊发苦。"
+    },
     {
       "id": "r_1798005049044",
       "name": "柠檬蜂蜜鸡翅",
