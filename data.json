@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:54:43.750Z",
+  "updatedAt": "2026-12-23T05:55:09.292Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,27 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005307464",
+      "name": "青花椒焗排骨",
+      "url": "https://www.xiaohongshu.com/discovery/item/6b2a2afb000000001201dd4f?source=webshare&xhsshare=pc_web&xsec_token=ABOKv-67pXSlvaJFgq3lVvyLAMBFGVgu6rnKb8wps_olg=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "排骨、青花椒、姜、蒜、葱、料酒、生抽、蚝油、盐、糖、食用油",
+      "flavor": "麻辣鲜香、外酥里嫩",
+      "cookware": "不粘炒锅或砂锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "晚饭",
+        "猪牛羊",
+        "咸香下饭",
+        "麻辣过瘾",
+        "30分钟家常"
+      ],
+      "notes": "排骨先腌入味，焗制时中小火加盖，最后大火收汁逼出焦香，避免青花椒炒糊发苦。"
+    },
     {
       "id": "r_1798005280763",
       "name": "江西辣鸡翅",
