@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:51:46.371Z",
+  "updatedAt": "2026-12-23T05:51:59.428Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,27 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005118151",
+      "name": "蒜香鱼片",
+      "url": "https://www.xiaohongshu.com/discovery/item/6a71a5b70000000022033f5f?source=webshare&xhsshare=pc_web&xsec_token=ABUA9x2ykk6RMAm8shhhTg4XBadMi4BkU-rDLdVfsvw_I=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "黑鱼片、蒜、剁椒酱、葱花、盐、胡椒粉、料酒、玉米淀粉、生抽、蚝油、鸡粉、淀粉、清水",
+      "flavor": "蒜香浓郁、滑嫩入味",
+      "cookware": "不粘炒锅",
+      "difficulty": "15分钟快手",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "午饭",
+        "晚饭",
+        "海鲜",
+        "咸香下饭",
+        "15分钟快手"
+      ],
+      "notes": "鱼片加淀粉抓匀腌10分钟更滑嫩；下锅后轻推别猛翻，变色即熟避免碎。"
+    },
     {
       "id": "r_1798005104807",
       "name": "椒麻鸡翅",
