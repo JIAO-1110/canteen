@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:51:59.428Z",
+  "updatedAt": "2026-12-23T05:52:12.150Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,27 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005130376",
+      "name": "蒜香猪排",
+      "url": "https://www.xiaohongshu.com/discovery/item/6a6c40530000000006005f1e?source=webshare&xhsshare=pc_web&xsec_token=AB8EJ1L9xLzAYdCRfw2U-tZQOxajD8fyHdkJeYc9IM4B8=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "猪排、大蒜、生抽、料酒、盐、黑胡椒、淀粉、食用油",
+      "flavor": "蒜香浓郁、咸香下饭",
+      "cookware": "不粘炒锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "午饭",
+        "晚饭",
+        "猪牛羊",
+        "咸香下饭",
+        "30分钟家常"
+      ],
+      "notes": "猪排先拍松腌制更入味，煎时中小火避免外焦里生，出锅前再补蒜末提香。"
+    },
     {
       "id": "r_1798005118151",
       "name": "蒜香鱼片",
