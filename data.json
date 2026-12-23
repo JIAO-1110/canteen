@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:48:21.846Z",
+  "updatedAt": "2026-12-23T05:48:24.371Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,31 +131,6 @@
   ],
   "todayMenuIds": [],
   "recipes": [
-    {
-      "id": "r3",
-      "name": "菌菇肥牛寿喜锅",
-      "url": "https://www.douyin.com/search/菌菇肥牛寿喜锅",
-      "image": "",
-      "ingredients": "肥牛卷、金针菇、香菇、嫩豆腐、娃娃菜、魔芋丝、无菌蛋",
-      "flavor": "咸甜鲜美、暖身",
-      "cookware": "铸铁锅 / 汤锅",
-      "difficulty": "周末硬菜",
-      "stamp": "招牌",
-      "rating": 5,
-      "cookCount": 5,
-      "tags": [
-        "晚饭",
-        "双人餐",
-        "多人聚餐",
-        "猪牛羊",
-        "菌菇",
-        "豆制品",
-        "清淡鲜美",
-        "甜口",
-        "周末硬菜"
-      ],
-      "notes": "先用黄油把洋葱和肥牛煎香，再倒寿喜汁和开水，蘸无菌蛋液绝配。"
-    },
     {
       "id": "r4",
       "name": "空气炸锅蜜汁鸡翅",
