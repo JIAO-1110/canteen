@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:49:55.759Z",
+  "updatedAt": "2026-12-23T05:50:33.143Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,26 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005031584",
+      "name": "能嚼着吃的牛奶",
+      "url": "https://www.xiaohongshu.com/discovery/item/6a85c22f0000000032030d77?source=webshare&xhsshare=pc_web&xsec_token=ABOlk7IrMlJlm0mjgfC4kgHhslxceNMznitIHRevUsAoQ=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "牛奶、淀粉、糖",
+      "flavor": "奶香浓郁、甜口",
+      "cookware": "不粘锅",
+      "difficulty": "15分钟快手",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "下午茶",
+        "一人食",
+        "甜口",
+        "15分钟快手"
+      ],
+      "notes": "小火慢搅防糊底，煮至浓稠后冷藏定型再切块。"
+    },
     {
       "id": "r_1798004993513",
       "name": "沙茶嫩笋焖牛肉",
