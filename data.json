@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:48:18.231Z",
+  "updatedAt": "2026-12-23T05:48:21.846Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,28 +131,6 @@
   ],
   "todayMenuIds": [],
   "recipes": [
-    {
-      "id": "r2",
-      "name": "蒜蓉粉丝蒸大虾",
-      "url": "https://www.xiaohongshu.com/search_result?keyword=蒜蓉粉丝蒸大虾",
-      "image": "",
-      "ingredients": "基围虾、龙口粉丝、大蒜、小米辣、小葱、蒸鱼豉油",
-      "flavor": "蒜香浓郁、清淡鲜美",
-      "cookware": "蒸锅",
-      "difficulty": "30分钟家常",
-      "stamp": "招牌",
-      "rating": 5,
-      "cookCount": 4,
-      "tags": [
-        "晚饭",
-        "双人餐",
-        "多人聚餐",
-        "海鲜",
-        "清淡鲜美",
-        "30分钟家常"
-      ],
-      "notes": "金银蒜蓉酱是灵魂，水开上锅蒸6分钟即可，千万不要蒸老了。"
-    },
     {
       "id": "r3",
       "name": "菌菇肥牛寿喜锅",
