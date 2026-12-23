@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T05:54:19.867Z",
+  "updatedAt": "2026-12-23T05:54:43.750Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -131,6 +131,26 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798005280763",
+      "name": "江西辣鸡翅",
+      "url": "https://www.xiaohongshu.com/discovery/item/67c8107c000000001201d898?source=webshare&xhsshare=pc_web&xsec_token=ABg5qRZ2Gk3xjMpNG82mzCg7PTqg8fN70xO9MorM0ifdw=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "鸡翅、干辣椒、小米辣、姜、蒜、生抽、老抽、料酒、盐、糖",
+      "flavor": "香辣过瘾",
+      "cookware": "不粘炒锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "晚饭",
+        "禽蛋",
+        "咸香下饭",
+        "麻辣过瘾"
+      ],
+      "notes": "鸡翅先煎至两面金黄再下辣椒翻炒，辣椒量要足，收汁时注意别糊锅。"
+    },
     {
       "id": "r_1798005258275",
       "name": "鲜爽宽面",
