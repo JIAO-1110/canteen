@@ -2340,6 +2340,7 @@
               <div class="text-xs font-semibold text-ink">💾 本地 JSON 备份与恢复</div>
               <div class="flex flex-wrap gap-3">
                 <button onclick="exportData()" class="px-4 py-2 rounded-xl bg-ivory hover:bg-creamy border border-warmborder text-xs font-semibold text-ink">⬇️ 导出 data.json</button>
+                <button onclick="migrateLocalImagesToGitHub()" class="px-4 py-2 rounded-xl bg-creamy hover:bg-yolk/70 border border-warmborder text-xs font-semibold text-ink">🖼️ 一键迁移旧图到图床</button>
                 <label class="px-4 py-2 rounded-xl bg-ivory hover:bg-creamy border border-warmborder text-xs font-semibold text-ink cursor-pointer">
                   ⬆️ 导入本地 JSON
                   <input type="file" accept=".json" class="hidden" onchange="importData(event)" />
@@ -2733,25 +2734,109 @@
       e.target.value = '';
     }
 
+    // 上传 Base64 图片到 GitHub 仓库的 images/ 目录
+    async function uploadBase64ToGitHub(dataUrl, prefix = 'dish') {
+      const base64Content = dataUrl.split(',')[1];
+      const fileName = `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`;
+      const imgPath = `images/${fileName}`;
+      const branch = ghConfig.branch || 'main';
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${imgPath}`;
+
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${ghToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: `Upload ${fileName} via 娇の私人食堂`,
+          content: base64Content,
+          branch,
+        }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${res.status}`);
+      }
+      return `./${imgPath}`;
+    }
+
     function handleImageUpload(event, inputId, previewId) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         const img = new Image();
-        img.onload = () => {
+        img.onload = async () => {
           const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 640 / img.width);
-          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          const scale = Math.min(1, 800 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-          document.getElementById(inputId).value = dataUrl;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+          // 立即显示本地预览，无需等待 GitHub Pages 部署
           showImagePreview(dataUrl, previewId);
+
+          // 已配置 GitHub 信息则自动上传图床，否则回退到本地 Base64
+          if (ghConfig.owner && ghConfig.repo && ghToken) {
+            showToast('☁️ 正在上传图片到 GitHub 图床...');
+            try {
+              const imgUrl = await uploadBase64ToGitHub(dataUrl, 'dish');
+              const inp = document.getElementById(inputId);
+              if (inp) inp.value = imgUrl;
+              showToast('图片已存入 GitHub 图床 ✨（约 1 分钟后生效）');
+            } catch (err) {
+              console.error(err);
+              const inp = document.getElementById(inputId);
+              if (inp) inp.value = dataUrl;
+              showToast(`图床上传失败（${err.message}），已暂存本地`);
+            }
+          } else {
+            const inp = document.getElementById(inputId);
+            if (inp) inp.value = dataUrl;
+            showToast('未配置 GitHub Token，已暂存本地（易占满空间）');
+          }
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
       event.target.value = '';
+    }
+
+    // 一键将已存的本地 Base64 图片迁移到 GitHub images/ 目录
+    async function migrateLocalImagesToGitHub() {
+      if (!ghConfig.owner || !ghConfig.repo || !ghToken) {
+        showToast('请先填写并保存 GitHub 用户名、仓库名和 Token');
+        return;
+      }
+      const targets = data.recipes.filter(r => r.image && r.image.startsWith('data:image/'));
+      if (targets.length === 0) {
+        showToast('当前没有需要迁移的本地图片 ✨');
+        return;
+      }
+      if (!confirm(`检测到 ${targets.length} 道菜使用了本地图片，是否全部上传到 GitHub 仓库的 images/ 文件夹并释放本地空间？`)) {
+        return;
+      }
+
+      let success = 0;
+      for (let i = 0; i < targets.length; i++) {
+        const r = targets[i];
+        showToast(`正在迁移第 ${i + 1}/${targets.length} 张：${r.name}...`);
+        try {
+          r.image = await uploadBase64ToGitHub(r.image, r.id || 'dish');
+          success++;
+        } catch (err) {
+          console.error(`迁移 ${r.name} 失败:`, err);
+        }
+      }
+
+      persistLocal(false);
+      renderAll();
+      await pushToGitHub(false);
+      showToast(`迁移完成！成功搬家 ${success}/${targets.length} 张图片 ☁️`);
     }
 
     function showImagePreview(src, previewId) {
