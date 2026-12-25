@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-25T14:23:37.794Z",
+  "updatedAt": "2026-12-25T14:24:42.216Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -174,6 +174,48 @@
   ],
   "todayMenuIds": [],
   "recipes": [
+    {
+      "id": "r_1798208648802",
+      "name": "牛肉虾仁拌面",
+      "url": "https://www.xiaohongshu.com/discovery/item/6b2c8568000000001201ca41?source=webshare&xhsshare=pc_web&xsec_token=ABNm43TJ6AsDvKq824HmSNO4FFJfrpjb90_kbRpqreNhU=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "面条、牛肉、虾仁、生抽、老抽、蚝油、蒜末、葱花",
+      "flavor": "咸香浓郁、鲜香下饭",
+      "cookware": "不粘炒锅、煮锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "正餐",
+        "海鲜",
+        "牛",
+        "咸香下饭",
+        "30分钟家常"
+      ],
+      "notes": "牛肉滑炒至变色即盛出避免变老，虾仁焯水后最后拌入保持弹嫩。"
+    },
+    {
+      "id": "r_1798208620087",
+      "name": "牛肉虾仁豆腐煲",
+      "url": "https://www.xiaohongshu.com/discovery/item/6b2ce491000000000b038222?source=webshare&xhsshare=pc_web&xsec_token=ABNm43TJ6AsDvKq824HmSNOyu4ftI_lm1Tx0HZEGi8fV0=&xsec_source=pc_share",
+      "image": "",
+      "ingredients": "牛肉、虾仁、豆腐、葱姜蒜、生抽、蚝油、盐、淀粉",
+      "flavor": "咸香鲜美、汤汁浓郁",
+      "cookware": "砂锅/炖锅",
+      "difficulty": "30分钟家常",
+      "stamp": "",
+      "rating": 5,
+      "cookCount": 0,
+      "tags": [
+        "正餐",
+        "一人食",
+        "海鲜",
+        "牛",
+        "咸香下饭"
+      ],
+      "notes": "豆腐先煎定型再入煲，虾仁最后放避免煮老；小火慢炖入味。"
+    },
     {
       "id": "r_1798208599013",
       "name": "口蘑玉米浓汤",
