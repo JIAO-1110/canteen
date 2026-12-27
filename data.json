@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-25T14:25:30.686Z",
+  "updatedAt": "2026-12-27T14:35:31.298Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -172,7 +172,14 @@
       ]
     }
   ],
-  "todayMenuIds": [],
+  "todayMenuIds": [
+    "r_1798097232906",
+    "r_1798097196816",
+    "r_1798096811553",
+    "r_1798005750648",
+    "r_1798005542453",
+    "r_1798005409127"
+  ],
   "recipes": [
     {
       "id": "r_1798208648802",
@@ -428,19 +435,24 @@
       "name": "土豆虾滑卷",
       "url": "https://www.xiaohongshu.com/discovery/item/6b23b47e000000002903c757?source=webshare&xhsshare=pc_web&xsec_token=ABRM9bbYbHvYvish0OSTXR41_Zdd0yYPO_S61NClgFOTw=&xsec_source=pc_share",
       "image": "./images/r_1798097232906_1798099056604_9k8e.jpg",
-      "ingredients": "土豆、虾滑、盐、黑胡椒、食用油",
+      "ingredients": "土豆、虾滑、玉米、盐、黑胡椒、食用油",
       "flavor": "焦香Q弹、咸香可口",
-      "cookware": "不粘炒锅、空气炸锅",
+      "cookware": "空气炸锅",
       "difficulty": "30分钟家常",
       "stamp": "",
       "rating": 5,
       "cookCount": 0,
       "tags": [
-        "下午茶",
-        "一人食",
+        "夜宵",
+        "正餐",
+        "双人餐",
+        "多人聚餐",
         "海鲜",
         "蔬菜",
-        "咸香下饭"
+        "咸香下饭",
+        "15分钟快手",
+        "空气炸锅",
+        "减脂轻食"
       ],
       "notes": "土豆片切薄并焯软再卷虾滑，煎或炸时中小火防焦，虾滑熟透即可。"
     },
