@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-27T14:38:04.560Z",
+  "updatedAt": "2026-12-27T14:41:45.874Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -175,7 +175,6 @@
   "todayMenuIds": [
     "r_1798097232906",
     "r_1798097196816",
-    "r_1798096811553",
     "r_1798005750648",
     "r_1798005542453",
     "r_1798005409127"
@@ -1691,7 +1690,7 @@
       "name": "凉拌敲虾",
       "url": "https://www.xiaohongshu.com/discovery/item/6b1ab833000000001003da6b?source=webshare&xhsshare=pc_web&xsec_token=ABRhsC6aFCJwSBjPH8ET_hqS5D7WkmCi3tVrGTNg2xejc=&xsec_source=pc_share",
       "image": "./images/r_1798005409127_1798099517920_jjhp.jpg",
-      "ingredients": "鲜虾、淀粉、蒜末、小米辣、生抽、香醋、香油、香菜",
+      "ingredients": "鲜虾、淀粉、姜片、蒜末、小米辣、生抽、香醋、香油、香菜",
       "flavor": "鲜嫩Q弹、酸辣开胃",
       "cookware": "砧板、擀面杖、煮锅",
       "difficulty": "20分钟家常",
@@ -1699,12 +1698,15 @@
       "rating": 5,
       "cookCount": 0,
       "tags": [
+        "夜宵",
         "正餐",
         "双人餐",
         "多人聚餐",
         "海鲜",
         "酸辣开胃",
-        "15分钟快手"
+        "15分钟快手",
+        "爆炒煎烤",
+        "高蛋白"
       ],
       "notes": "虾裹淀粉后用擀面杖轻敲至薄片，沸水焯至变色即捞出过凉水，避免久煮变老。"
     },
