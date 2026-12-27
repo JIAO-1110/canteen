@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-27T14:35:31.298Z",
+  "updatedAt": "2026-12-27T14:36:31.506Z",
   "settings": {
     "title": "娇の私人食堂 · 杨大勺掌厨版",
     "subtitle": "喵呜~",
@@ -481,7 +481,7 @@
       "name": "酱香肥牛滑蛋",
       "url": "https://www.xiaohongshu.com/discovery/item/6b001aca000000002203ba4d?source=webshare&xhsshare=pc_web&xsec_token=ABeDJNEphEXJjtRhIOVs4PHxoY0lvL5mSFcd6fL3_h0w8=&xsec_source=pc_share",
       "image": "./images/r_1798097196816_1798099075411_w4x0.jpg",
-      "ingredients": "肥牛片、鸡蛋、生抽、老抽、蚝油、料酒、白糖、葱花",
+      "ingredients": "肥牛片、鸡蛋、盐、胡椒粉、水淀粉生抽、老抽、蚝油、料酒、白糖、葱花",
       "flavor": "酱香浓郁、滑嫩咸香",
       "cookware": "不粘炒锅",
       "difficulty": "15分钟快手",
@@ -491,7 +491,6 @@
       "tags": [
         "正餐",
         "一人食",
-        "禽蛋",
         "牛",
         "咸香下饭",
         "15分钟快手"
